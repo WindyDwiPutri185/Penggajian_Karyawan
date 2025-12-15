@@ -51,8 +51,7 @@ class CompanyController extends Controller
             'name'    => 'required',
             'address' => 'required',
             'phone'   => 'required',
-            'email'   => 'required|email',
-            'action'  => 'nullable'
+            'email'   => 'required|email'
         ]);
 
         $company->update($request->all());
@@ -95,4 +94,4 @@ class CompanyController extends Controller
         $company->forceDelete();
         return redirect()->route('admin.companies.index')->with('success', 'Berhasil hapus permanen!');
     }
-}
+} 

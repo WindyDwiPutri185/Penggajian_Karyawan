@@ -15,11 +15,13 @@ class StaffSeeder extends Seeder
     public function run(): void
     {
         //
-        Staff::create([
-            'name' => 'admin',
-            'email' => 'admin21@gmail.com',
-            'role' => 'admin',
-            'password' => Hash::make('admin21') //bcrypt() cara enkripsi selain hash
-        ]);
+        Staff::updateOrCreate(
+            ['email' => 'admin@gmail.com'],
+            [
+                'name' => 'Admin',
+                'role' => 'admin',
+                'password' => Hash::make('admin') //bcrypt() cara enkripsi selain hash
+            ]
+        );
     }
 }

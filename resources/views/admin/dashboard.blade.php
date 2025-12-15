@@ -86,7 +86,7 @@
                             <div class="card-body text-center">
                                 <i class="fas fa-clock fa-2x mb-2"></i>
                                 {{-- PERBAIKAN: attendances -> Attendance --}}
-                                <h4>{{ Attendance::where('status', 'present')->count() }}</h4>
+                                <h4>{{ Attendance::where('status', 'present')->where('date', now()->toDateString())->count() }}</h4>
                                 <p class="mb-0">Present Today</p>
                             </div>
                         </div>
@@ -187,10 +187,10 @@
                             <div class="card-body">
                                 <div class="list-group list-group-flush">
                                     {{-- PERBAIKAN: attendances -> Attendance --}}
-                                    @foreach (Attendance::latest()->take(5)->get() as $attendance)
+                                    @foreach (Attendance::with('staff')->latest()->take(5)->get() as $attendance)
                                         <div class="list-group-item">
                                             <div class="d-flex w-100 justify-content-between">
-                                                <h6 class="mb-1">{{ $attendance->staff->name }}</h6>
+                                                <h6 class="mb-1">{{ $attendance->staff ? $attendance->staff->name : 'Unknown Staff' }}</h6>
                                                 {{-- PERHATIAN: Pastikan kolom 'date' di tabel attendances di-cast sebagai date/datetime di Attendance Model. --}}
                                                 <small>{{ $attendance->date->format('d M Y') }}</small>
                                             </div>

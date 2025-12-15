@@ -15,6 +15,12 @@ class isAdmin
             return redirect()->route('admin.login')->with('error', 'Anda harus login sebagai admin!');
         }
 
+        // Check if session has expired (no _token in session)
+        if (!$request->session()->has('_token')) {
+            Auth::guard('staff')->logout();
+            return redirect()->route('admin.login')->with('error', 'Sesi telah berakhir, silakan login kembali!');
+        }
+
         return $next($request);
     }
 }

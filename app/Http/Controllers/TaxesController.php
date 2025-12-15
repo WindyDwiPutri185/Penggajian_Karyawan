@@ -5,12 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\Tax;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
+use App\Exports\TaxesExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class TaxesController extends Controller
 {
     public function index()
     {
-        return view('admin.taxes.index');
+        $taxes = Tax::all();
+        return view('admin.taxes.index', compact('taxes'));
     }
 
     public function datatables()
@@ -24,7 +27,7 @@ class TaxesController extends Controller
             })
             ->addColumn('action', function($row){
                 $btn = '<a href="'.route('admin.taxes.edit', $row->id).'" class="btn btn-info btn-sm">Edit</a>';
-                $btn .= ' <form action="'.route('admin.taxes.destroy', $row->id).'" method="POST" style="display:inline-block; margin-left:5px;">';
+                $btn .= ' <form action="'.route('admin.taxes.delete', $row->id).'" method="POST" style="display:inline-block; margin-left:5px;">';
                 $btn .= csrf_field();
                 $btn .= method_field('DELETE');
                 $btn .= '<button type="submit" class="btn btn-danger btn-sm" onclick="return confirm(\'Apakah yakin ingin memindahkan data ini ke Sampah?\')">Hapus</button></form>';
@@ -95,5 +98,11 @@ class TaxesController extends Controller
     {
         Tax::withTrashed()->findOrFail($id)->forceDelete();
         return redirect()->route('admin.taxes.trash')->with('success', 'Pajak berhasil dihapus permanen.');
+    }
+
+    // Export method
+    public function export()
+    {
+        return Excel::download(new TaxesExport, 'taxes.xlsx');
     }
 }

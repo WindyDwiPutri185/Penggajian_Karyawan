@@ -34,12 +34,12 @@
                             <a href="{{ route('admin.pay_periods.edit', $period->id) }}"
                                 class="btn btn-primary btn-sm">Edit</a>
 
-                            <form action="{{ route('admin.pay_periods.forceDelete', $period->id) }}" method="POST"
+                            <form action="{{ route('admin.pay_periods.destroy', $period->id) }}" method="POST"
                                 style="display:inline-block;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm"
-                                    onclick="return confirm('Hapus permanen? Data tidak dapat dikembalikan!')">Hapus</button>
+                                    onclick="return confirm('Apakah Anda yakin ingin menghapus data ini ke sampah?')">Hapus</button>
                             </form>
                         </td>
                     </tr>

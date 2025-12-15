@@ -76,14 +76,13 @@ public function loginAuth(Request $request)
 }
 
 
-public function logout(Request $request)
+    public function logout(Request $request)
 {
-    Auth::guard('staff')->logout(); // jika staff
-    Auth::guard('admin')->logout(); // jika admin
+    Auth::guard('staff')->logout();
     $request->session()->invalidate();
     $request->session()->regenerateToken();
 
-    return redirect()->route('admin.login'); // atau 'home'
+    return redirect()->route('admin.login');
 }
 
     public function index()

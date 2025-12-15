@@ -36,8 +36,18 @@
                         <td><span class="badge bg-{{
                             $attendance->status == 'present' ? 'success' :
                             ($attendance->status == 'late' ? 'warning' :
-                            ($attendance->status == 'absent' ? 'danger' : 'info'))
-                        }}">{{ ucfirst($attendance->status) }}</span></td>
+                            ($attendance->status == 'absent' ? 'danger' :
+                            ($attendance->status == 'half_day' ? 'secondary' :
+                            ($attendance->status == 'sick' ? 'info' :
+                            ($attendance->status == 'leave' ? 'primary' : 'light')))))
+                        }}">{{
+                            $attendance->status == 'present' ? 'Hadir' :
+                            ($attendance->status == 'late' ? 'Terlambat' :
+                            ($attendance->status == 'absent' ? 'Tanpa Keterangan' :
+                            ($attendance->status == 'half_day' ? 'Setengah Hari' :
+                            ($attendance->status == 'sick' ? 'Sakit' :
+                            ($attendance->status == 'leave' ? 'Cuti' : ucfirst($attendance->status))))))
+                        }}</span></td>
                         <td>{{ $attendance->deleted_at->diffForHumans() }}</td>
                         <td>
                             {{-- RESTORE (Kembalikan) --}}
@@ -48,7 +58,7 @@
                             </form>
 
                             {{-- HAPUS PERMANEN --}}
-                            <form action="{{ route('admin.attendances.forceDelete', $attendance->id) }}" method="POST" style="display:inline-block; margin-left:5px;">
+                            <form action="{{ route('admin.attendances.delete_permanent', $attendance->id) }}" method="POST" style="display:inline-block; margin-left:5px;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Hapus permanen? Data tidak dapat dikembalikan!')">Hapus</button>

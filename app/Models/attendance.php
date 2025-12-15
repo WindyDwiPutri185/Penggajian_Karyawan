@@ -21,7 +21,7 @@ class Attendance extends Model
     ];
 
     protected $casts = [
-        'date' => 'datetime',       // <-- ini biar bisa pakai format()
+        'date' => 'date',           // Cast sebagai date sesuai kolom database
         'check_in' => 'datetime',   // opsional, kalau ingin cast juga
         'check_out' => 'datetime',  // opsional
     ];

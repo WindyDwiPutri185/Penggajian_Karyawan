@@ -24,7 +24,7 @@
     </div>
 @endsection
 
-@push('script')
+@push('scripts')
     <script>
         $(function() {
             console.log("DataTables script loaded")

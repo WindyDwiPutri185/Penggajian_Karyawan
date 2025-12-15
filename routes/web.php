@@ -34,7 +34,7 @@ Route::middleware(['isAdmin'])->prefix('/admin')->name('admin.')->group(function
         Route::post('/', [CompanyController::class, 'store'])->name('store');
         Route::get('/{company}/edit', [CompanyController::class, 'edit'])->name('edit');
         Route::put('/{company}', [CompanyController::class, 'update'])->name('update');
-        Route::delete('/delete/{id}', [CompanyController::class, 'destroy'])->name('delete');
+        Route::delete('/{company}', [CompanyController::class, 'destroy'])->name('destroy');
         Route::get('/export', [CompanyController::class, 'export'])->name('export');
         Route::get('/trash', [CompanyController::class, 'trash'])->name('trash');
         Route::patch('/{company}/restore', [CompanyController::class, 'restore'])->name('restore');
@@ -145,4 +145,6 @@ Route::middleware('isStaff')->prefix('staff')->name('staff.')->group(function() 
     Route::get('/payslips', [DashboardController::class, 'payslips'])->name('payslips');
     Route::get('/payslips/{id}', [DashboardController::class, 'showPayslip'])->name('payslip.show');
     Route::get('/payslips/{id}/download', [DashboardController::class, 'downloadPayslip'])->name('payslip.download');
+    Route::post('/checkin', [DashboardController::class, 'checkIn'])->name('checkin');
+    Route::post('/checkout', [DashboardController::class, 'checkOut'])->name('checkout');
 });

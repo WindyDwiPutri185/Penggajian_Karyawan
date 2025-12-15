@@ -2,7 +2,7 @@
 
 namespace App\Exports;
 
-use App\Models\taxes;
+use App\Models\tax;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 
@@ -10,7 +10,7 @@ class TaxesExport implements FromCollection, WithHeadings
 {
     public function collection()
     {
-        return taxes::select('id', 'name', 'rate', 'description', 'created_at')->get();
+        return tax::select('id', 'name', 'rate', 'description', 'created_at')->get();
     }
 
     public function headings(): array

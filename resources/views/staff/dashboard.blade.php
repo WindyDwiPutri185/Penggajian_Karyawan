@@ -76,6 +76,38 @@
                         </div>
                     </div>
 
+                    <!-- Kartu Absensi Hari Ini -->
+                    <div class="col-md-12 mt-3">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-warning text-white">
+                                Absensi Hari Ini
+                            </div>
+                            <div class="card-body">
+                                @if($todayAttendance)
+                                    <p><strong>Status:</strong> {{ ucfirst($todayAttendance->status) }}</p>
+                                    @if($todayAttendance->check_in)
+                                        <p><strong>Check In:</strong> {{ $todayAttendance->check_in }}</p>
+                                    @endif
+                                    @if($todayAttendance->check_out)
+                                        <p><strong>Check Out:</strong> {{ $todayAttendance->check_out }}</p>
+                                        <p><strong>Jam Kerja:</strong> {{ $todayAttendance->hours_worked }} jam</p>
+                                    @else
+                                        <form action="{{ route('staff.checkout') }}" method="POST" style="display: inline;">
+                                            @csrf
+                                            <button type="submit" class="btn btn-danger btn-sm">Check Out</button>
+                                        </form>
+                                    @endif
+                                @else
+                                    <p>Anda belum check in hari ini.</p>
+                                    <form action="{{ route('staff.checkin') }}" method="POST" style="display: inline;">
+                                        @csrf
+                                        <button type="submit" class="btn btn-success btn-sm">Check In</button>
+                                    </form>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 

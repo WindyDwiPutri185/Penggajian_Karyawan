@@ -14,7 +14,6 @@ class Company extends Model
         'name',
         'address',
         'phone',
-        'email',
-        'action'
+        'email'
     ];
 }
